@@ -7,7 +7,7 @@ export type SupabaseWineUpdate = TablesUpdate<'wines'>;
 
 export type SanityWine = Omit<
 	Wine,
-	'_id' | '_type' | '_createdAt' | '_updatedAt' | '_rev' | 'slug'
+	'_type' | '_createdAt' | '_updatedAt' | '_rev' | 'slug'
 > & {
 	slug: string;
 };

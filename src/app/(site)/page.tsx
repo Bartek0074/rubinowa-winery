@@ -52,6 +52,7 @@ export default async function Home() {
 			}
 		},
 		winesSection[]-> {
+			_id,
 			supabaseId,
 			"slug": slug.current,
 			name,

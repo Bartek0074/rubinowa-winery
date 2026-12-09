@@ -238,7 +238,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/app/(site)/page.tsx
 // Variable: homePageQuery
-// Query: *[_type == "homePage"][0]{        heroSection {            heading {				lineOne,				lineTwo { 					fixed,					rotating				}			},			cta {				label,				url			}        },		introSection {			heading,			text		},		discoverSections[] {			heading,			text,			image,			cta {				label,				url			}		},		winesSection[]-> {			supabaseId,			"slug": slug.current,			name,			vintage,			volume,			image		}    }
+// Query: *[_type == "homePage"][0]{        heroSection {            heading {				lineOne,				lineTwo { 					fixed,					rotating				}			},			cta {				label,				url			}        },		introSection {			heading,			text		},		discoverSections[] {			heading,			text,			image,			cta {				label,				url			}		},		winesSection[]-> {			_id,			supabaseId,			"slug": slug.current,			name,			vintage,			volume,			image		}    }
 export type HomePageQueryResult = {
   heroSection: {
     heading: {
@@ -273,6 +273,7 @@ export type HomePageQueryResult = {
     };
   }>;
   winesSection: Array<{
+    _id: string;
     supabaseId: string;
     slug: string;
     name: string;
@@ -293,6 +294,6 @@ export type HomePageQueryResult = {
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
-    '*[_type == "homePage"][0]{\n        heroSection {\n            heading {\n\t\t\t\tlineOne,\n\t\t\t\tlineTwo { \n\t\t\t\t\tfixed,\n\t\t\t\t\trotating\n\t\t\t\t}\n\t\t\t},\n\t\t\tcta {\n\t\t\t\tlabel,\n\t\t\t\turl\n\t\t\t}\n        },\n\t\tintroSection {\n\t\t\theading,\n\t\t\ttext\n\t\t},\n\t\tdiscoverSections[] {\n\t\t\theading,\n\t\t\ttext,\n\t\t\timage,\n\t\t\tcta {\n\t\t\t\tlabel,\n\t\t\t\turl\n\t\t\t}\n\t\t},\n\t\twinesSection[]-> {\n\t\t\tsupabaseId,\n\t\t\t"slug": slug.current,\n\t\t\tname,\n\t\t\tvintage,\n\t\t\tvolume,\n\t\t\timage\n\t\t}\n    }': HomePageQueryResult;
+    '*[_type == "homePage"][0]{\n        heroSection {\n            heading {\n\t\t\t\tlineOne,\n\t\t\t\tlineTwo { \n\t\t\t\t\tfixed,\n\t\t\t\t\trotating\n\t\t\t\t}\n\t\t\t},\n\t\t\tcta {\n\t\t\t\tlabel,\n\t\t\t\turl\n\t\t\t}\n        },\n\t\tintroSection {\n\t\t\theading,\n\t\t\ttext\n\t\t},\n\t\tdiscoverSections[] {\n\t\t\theading,\n\t\t\ttext,\n\t\t\timage,\n\t\t\tcta {\n\t\t\t\tlabel,\n\t\t\t\turl\n\t\t\t}\n\t\t},\n\t\twinesSection[]-> {\n\t\t\t_id,\n\t\t\tsupabaseId,\n\t\t\t"slug": slug.current,\n\t\t\tname,\n\t\t\tvintage,\n\t\t\tvolume,\n\t\t\timage\n\t\t}\n    }': HomePageQueryResult;
   }
 }
