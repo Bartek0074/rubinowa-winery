@@ -1,13 +1,21 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+
+import Image from 'next/image';
 
 import gsap from 'gsap';
 
 import { useGSAP } from '@gsap/react';
 
+import { IconMinus, IconPlus } from '@tabler/icons-react';
+
+import { Button, ButtonIcon } from '@/src/components/atoms';
 import { MenuButton } from '../components';
 
+import { formatPrice } from '@/src/libs/utils';
+
+import { rehydrateCartStore, useCartStore } from '@/src/stores/cartStore';
 import { useUiStore } from '@/src/stores/uiStore';
 
 gsap.registerPlugin(useGSAP);
@@ -17,6 +25,17 @@ const CartDrawer = () => {
 	const backdropRef = useRef<HTMLDivElement>(null);
 
 	const { isCartOpen, closeCart } = useUiStore();
+	const {
+		items,
+		hasHydrated,
+		increaseQuantity,
+		decreaseQuantity,
+		removeItem,
+	} = useCartStore();
+
+	const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+	useEffect(() => rehydrateCartStore(), []);
 
 	useGSAP(
 		() => {
@@ -56,13 +75,90 @@ const CartDrawer = () => {
 			<div
 				ref={drawerRef}
 				id='cart-drawer'
-				className='timeout-opacity pointer-events-none fixed z-110 inset-y-0 right-0 w-full bg-off-white p-4 lg:max-w-120 lg:p-7'
+				className='timeout-opacity pointer-events-none fixed z-110 inset-y-0 right-0 w-full bg-off-white p-4 flex flex-col lg:max-w-120 lg:p-7'
 			>
 				<div className='flex justify-end mb-4'>
 					<MenuButton onClick={closeCart} isOpen={true} isBlank={false} />
 				</div>
 				<div className='py-4'>
 					<p className='text-lead'>Zawartość Koszyka</p>
+				</div>
+				<div className='flex-1 overflow-y-auto'>
+					{hasHydrated && items.length === 0 && (
+						<p className='text-small py-4'>Twój koszyk jest pusty.</p>
+					)}
+					{hasHydrated && (
+						<ul className='flex flex-col'>
+							{items.map((item) => (
+								<li
+									key={item.wineId}
+									className='flex gap-4 py-4 border-t border-black/20'
+								>
+									<div className='relative w-20 shrink-0 aspect-3/4'>
+										{item.image && (
+											<Image
+												src={item.image}
+												alt={item.name}
+												fill
+												className='object-contain'
+											/>
+										)}
+									</div>
+									<div className='flex flex-1 flex-col justify-between'>
+										<div>
+											<p className='text-h4'>
+												{item.name} {item.vintage}
+											</p>
+											<p className='text-small mt-1'>{formatPrice(item.price)}</p>
+										</div>
+										<div className='flex items-center justify-between'>
+											<div className='flex items-center'>
+												<ButtonIcon
+													variant='outline'
+													icon={IconMinus}
+													className='border-r-0'
+													onClick={() => decreaseQuantity(item.wineId)}
+													aria-label='Zmniejsz ilość'
+												/>
+												<span className='flex size-12 items-center justify-center border border-r-0 text-small'>
+													{item.quantity}
+												</span>
+												<ButtonIcon
+													variant='outline'
+													icon={IconPlus}
+													onClick={() => increaseQuantity(item.wineId)}
+													aria-label='Zwiększ ilość'
+												/>
+											</div>
+											<button
+												type='button'
+												className='text-small underline cursor-pointer hover:opacity-70 transition-opacity ease-editorial'
+												onClick={() => removeItem(item.wineId)}
+											>
+												Usuń
+											</button>
+										</div>
+									</div>
+								</li>
+							))}
+						</ul>
+					)}
+				</div>
+				<div className='flex flex-col gap-3 pt-4 border-t border-black'>
+					<div className='flex justify-between'>
+						<p className='text-lead'>Suma</p>
+						<p className='text-lead'>{formatPrice(hasHydrated ? total : 0)}</p>
+					</div>
+					<Button variant='outline' className='w-full' onClick={closeCart}>
+						Kontynuuj zakupy
+					</Button>
+					<Button
+						variant='dark'
+						className='w-full'
+						disabled={!hasHydrated || items.length === 0}
+					>
+						Przejdź do zamówienia
+					</Button>
 				</div>
 			</div>
 		</>

@@ -24,6 +24,11 @@ export const hardcodedContent = {
 			},
 		},
 	},
+	molecules: {
+		wineCard: {
+			addToCart: 'Dodaj do koszyka',
+		},
+	},
 	organisms: {
 		list: {
 			emptyMessage: 'Brak danych do wyświetlenia.',

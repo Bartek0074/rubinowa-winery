@@ -2,14 +2,18 @@ import clsx from 'clsx';
 
 import { WineCard, Carousel } from '@/src/components/molecules';
 
-import { HomePageQueryResult } from '@/sanity.types';
+import type { WineMatch } from '@/src/libs/types';
 
 type Props = {
-	data: NonNullable<HomePageQueryResult>['winesSection'];
+	wineMatches: WineMatch[];
 	className?: string;
 };
 
-const WinesSection = ({ data, className }: Props) => {
+const WinesSection = ({ wineMatches, className }: Props) => {
+	const wines = wineMatches.flatMap(({ supabase, sanity }) =>
+		sanity ? [{ supabase, sanity }] : [],
+	);
+
 	return (
 		<section
 			className={clsx(
@@ -20,29 +24,33 @@ const WinesSection = ({ data, className }: Props) => {
 			<Carousel
 				className='xl:hidden'
 				childClassName='min-w-0 flex-[0_0_99.5%] xs:flex-[0_0_27.5rem] sm:flex-[0_0_25rem]'
-				items={data.map((wine, index) => (
-					<div key={`${wine.name}-${wine.vintage}-${index}-carousel`}>
+				items={wines.map(({ supabase, sanity }, index) => (
+					<div key={`${sanity.name}-${sanity.vintage}-${index}-carousel`}>
 						<WineCard
-							name={wine.name}
-							vintage={wine.vintage}
-							price={120}
-							volume={wine.volume}
-							img={wine.image}
-							alt={wine.image.alt}
+							name={sanity.name}
+							vintage={sanity.vintage}
+							id={supabase.id}
+							slug={sanity.slug}
+							price={supabase.price}
+							volume={sanity.volume}
+							img={sanity.image}
+							alt={sanity.image.alt}
 						/>
 					</div>
 				))}
 			/>
 			<div className='hidden xl:grid grid-cols-1 gap-8 lg:gap-12 md:grid-cols-3'>
-				{data.map((wine, index) => (
+				{wines.map(({ supabase, sanity }, index) => (
 					<WineCard
-						key={`${wine.name}-${wine.vintage}-${index}`}
-						name={wine.name}
-						vintage={wine.vintage}
-						price={120}
-						volume={wine.volume}
-						img={wine.image}
-						alt={wine.image.alt}
+						key={`${sanity.name}-${sanity.vintage}-${index}`}
+						name={sanity.name}
+						vintage={sanity.vintage}
+						id={supabase.id}
+						slug={sanity.slug}
+						price={supabase.price}
+						volume={sanity.volume}
+						img={sanity.image}
+						alt={sanity.image.alt}
 					/>
 				))}
 			</div>

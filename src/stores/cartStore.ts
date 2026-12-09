@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-export const CART_TTL_MS = 12 * 60 * 60 * 1000;
+// export const CART_TTL_MS = 12 * 60 * 60 * 1000;
+export const CART_TTL_MS = 1 * 60 * 1000;
 
 export type CartItem = {
 	wineId: string;
@@ -21,7 +22,7 @@ type CartState = {
 type CartStore = CartState & {
 	hasHydrated: boolean;
 
-	addItem: (item: Omit<CartItem, 'quantity'>) => void;
+	addItem: (item: Omit<CartItem, 'quantity'>, quantity?: number) => void;
 	removeItem: (wineId: string) => void;
 	increaseQuantity: (wineId: string) => void;
 	decreaseQuantity: (wineId: string) => void;
@@ -68,11 +69,11 @@ export const useCartStore = create<CartStore>()(
 				...EMPTY_CART,
 				hasHydrated: false,
 
-				addItem: (item) =>
+				addItem: (item, quantity = 1) =>
 					update((items) =>
 						items.some((i) => i.wineId === item.wineId)
-							? changeQuantity(items, item.wineId, 1)
-							: [...items, { ...item, quantity: 1 }],
+							? changeQuantity(items, item.wineId, quantity)
+							: [...items, { ...item, quantity }],
 					),
 				removeItem: (wineId) => update((items) => items.filter((i) => i.wineId !== wineId)),
 				increaseQuantity: (wineId) => update((items) => changeQuantity(items, wineId, 1)),

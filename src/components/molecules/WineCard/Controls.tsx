@@ -6,15 +6,23 @@ import { Button, ButtonIcon } from '@/src/components/atoms';
 
 import { IconPlus, IconMinus } from '@tabler/icons-react';
 
+import { useCartStore, type CartItem } from '@/src/stores/cartStore';
+import { useUiStore } from '@/src/stores/uiStore';
+
+import { hardcodedContent } from '@/src/libs/global-content';
+
 type ControlsProps = {
-	id: string;
+	item: Omit<CartItem, 'quantity'>;
 	className?: string;
 };
 
 const MAX_QUANTITY = 99;
 
-const Controls = ({ id, className }: ControlsProps) => {
+const Controls = ({ item, className }: ControlsProps) => {
 	const [quantity, setQuantity] = useState(1);
+
+	const { openCart } = useUiStore();
+	const { addItem } = useCartStore();
 
 	const onChangeQuantity = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const value = Number(e.target.value);
@@ -36,8 +44,9 @@ const Controls = ({ id, className }: ControlsProps) => {
 	};
 
 	const onAddToCart = () => {
-		console.log(id);
-		console.log(quantity);
+		addItem(item, quantity);
+		setQuantity(1);
+		openCart();
 	};
 
 	const buttonClass =
@@ -70,7 +79,7 @@ const Controls = ({ id, className }: ControlsProps) => {
 				aria-label='Zwiększ'
 			/>
 			<Button variant='outline' className='w-full' onClick={onAddToCart}>
-				Dodaj do koszyka
+				{hardcodedContent.molecules.wineCard.addToCart}
 			</Button>
 		</div>
 	);

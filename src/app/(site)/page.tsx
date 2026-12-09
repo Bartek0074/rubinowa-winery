@@ -1,6 +1,8 @@
 import { defineQuery } from 'next-sanity';
 
 import { client } from '@/src/sanity/lib/client';
+import { getWines } from '@/src/libs/supabase/queries/wines';
+import { matchWines } from '@/src/libs/utils';
 
 import { HomePageQueryResult } from '@/sanity.types';
 
@@ -50,6 +52,8 @@ export default async function Home() {
 			}
 		},
 		winesSection[]-> {
+			supabaseId,
+			"slug": slug.current,
 			name,
 			vintage,
 			volume,
@@ -60,5 +64,9 @@ export default async function Home() {
 	const homePageData =
 		await client.fetch<NonNullable<HomePageQueryResult>>(homePageQuery);
 
-	return <HomePage data={homePageData} />;
+	const { wines: supabaseWines } = await getWines();
+
+	const wineMatches = matchWines(supabaseWines, homePageData.winesSection ?? []);
+	
+	return <HomePage data={homePageData} wineMatches={wineMatches} />;
 }

@@ -5,7 +5,12 @@ export type SupabaseWine = Tables<'wines'>;
 export type SupabaseWineInsert = TablesInsert<'wines'>;
 export type SupabaseWineUpdate = TablesUpdate<'wines'>;
 
-export type SanityWine = Wine;
+export type SanityWine = Omit<
+	Wine,
+	'_id' | '_type' | '_createdAt' | '_updatedAt' | '_rev' | 'slug'
+> & {
+	slug: string;
+};
 
 export type WineMatch = {
 	supabase: SupabaseWine;

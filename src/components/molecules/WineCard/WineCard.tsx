@@ -9,6 +9,8 @@ import Controls from './Controls';
 import { urlFor } from '@/src/sanity/lib/image';
 
 type WineCardProps = {
+    id: string;
+    slug: string;
     name: string;
     vintage: string;
     price: number;
@@ -17,7 +19,7 @@ type WineCardProps = {
     alt: string;
 }
 
-const WineCard = ({ name, vintage, price, volume, img, alt }: WineCardProps) => {
+const WineCard = ({ id, slug, name, vintage, price, volume, img, alt }: WineCardProps) => {
     return (
         <div className='flex flex-col mb-px'>
             <Link href="#" className='relative w-full aspect-3/4 cursor-pointer group'>
@@ -33,7 +35,17 @@ const WineCard = ({ name, vintage, price, volume, img, alt }: WineCardProps) => 
                     <p className='text-small'>{volume}</p>
                 </div>
             </div>
-            <Controls id='id-to-do' className='mt-6' />
+            <Controls
+                item={{
+                    wineId: id,
+                    name,
+                    vintage: Number(vintage),
+                    slug,
+                    price,
+                    image: urlFor(img).width(240).url(),
+                }}
+                className='mt-6'
+            />
         </div>
     );
 };
