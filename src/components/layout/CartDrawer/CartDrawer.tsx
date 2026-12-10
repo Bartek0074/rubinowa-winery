@@ -2,17 +2,12 @@
 
 import { useEffect, useRef } from 'react';
 
-import { urlFor } from '@/src/sanity/lib/image';
-
-import Image from 'next/image';
-
 import gsap from 'gsap';
 
 import { useGSAP } from '@gsap/react';
 
-import { IconMinus, IconPlus } from '@tabler/icons-react';
-
-import { Button, ButtonIcon } from '@/src/components/atoms';
+import { Button } from '@/src/components/atoms';
+import { CartItem } from '@/src/components/molecules';
 import { MenuButton } from '../components';
 
 import { formatPrice } from '@/src/libs/utils';
@@ -34,7 +29,6 @@ const CartDrawer = () => {
 		hasHydrated,
 		increaseQuantity,
 		decreaseQuantity,
-		removeItem,
 	} = useCartStore();
 
 	const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -90,58 +84,14 @@ const CartDrawer = () => {
 						<p className='text-small py-4'>{hardcodedContent.layout.cartDrawer.emptyMessage}</p>
 					)}
 					{hasHydrated && (
-						<ul className='flex flex-col'>
+						<ul className='flex flex-col gap-2'>
 							{items.map((item) => (
-								<li
+								<CartItem
 									key={item.wineId}
-									className='flex gap-4 py-4'
-								>
-									<div className='relative w-20 shrink-0 aspect-3/4'>
-										{item.image && (
-											<Image
-												src={urlFor(item.image).url()}
-												alt={item.name}
-												fill
-												className='object-contain'
-											/>
-										)}
-									</div>
-									<div className='flex flex-1 flex-col justify-between'>
-										<div>
-											<p className='text-h4'>
-												{item.name} {item.vintage}
-											</p>
-											<p className='text-small mt-1'>{formatPrice(item.price)}</p>
-										</div>
-										<div className='flex items-center justify-between'>
-											<div className='flex items-center'>
-												<ButtonIcon
-													variant='outline'
-													icon={IconMinus}
-													className='border-r-0'
-													onClick={() => decreaseQuantity(item.wineId)}
-													aria-label='Zmniejsz ilość'
-												/>
-												<span className='flex size-12 items-center justify-center border border-r-0 text-small'>
-													{item.quantity}
-												</span>
-												<ButtonIcon
-													variant='outline'
-													icon={IconPlus}
-													onClick={() => increaseQuantity(item.wineId)}
-													aria-label='Zwiększ ilość'
-												/>
-											</div>
-											<button
-												type='button'
-												className='text-small underline cursor-pointer hover:opacity-70 transition-opacity ease-editorial'
-												onClick={() => removeItem(item.wineId)}
-											>
-												{hardcodedContent.layout.cartDrawer.removeItem}
-											</button>
-										</div>
-									</div>
-								</li>
+									item={item}
+									onDecrease={decreaseQuantity}
+									onIncrease={increaseQuantity}
+								/>
 							))}
 						</ul>
 					)}
