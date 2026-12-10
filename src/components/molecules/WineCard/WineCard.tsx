@@ -42,7 +42,7 @@ const WineCard = ({ id, slug, name, vintage, price, volume, img, alt }: WineCard
                     vintage: Number(vintage),
                     slug,
                     price,
-                    image: urlFor(img).width(240).url(),
+                    image: img,
                 }}
                 className='mt-6'
             />

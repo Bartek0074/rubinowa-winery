@@ -1,8 +1,8 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import { SanityImageSource } from '@sanity/image-url';
 
-// export const CART_TTL_MS = 12 * 60 * 60 * 1000;
-export const CART_TTL_MS = 1 * 60 * 1000;
+export const CART_TTL_MS = 12 * 60 * 60 * 1000;
 
 export type CartItem = {
 	wineId: string;
@@ -10,7 +10,7 @@ export type CartItem = {
 	vintage: number;
 	slug: string;
 	price: number;
-	image: string | null;
+	image: SanityImageSource | null;
 	quantity: number;
 };
 

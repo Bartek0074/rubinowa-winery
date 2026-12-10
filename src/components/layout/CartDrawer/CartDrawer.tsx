@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 
+import { urlFor } from '@/src/sanity/lib/image';
+
 import Image from 'next/image';
 
 import gsap from 'gsap';
@@ -17,6 +19,8 @@ import { formatPrice } from '@/src/libs/utils';
 
 import { rehydrateCartStore, useCartStore } from '@/src/stores/cartStore';
 import { useUiStore } from '@/src/stores/uiStore';
+
+import { hardcodedContent } from '@/src/libs/global-content';
 
 gsap.registerPlugin(useGSAP);
 
@@ -77,27 +81,25 @@ const CartDrawer = () => {
 				id='cart-drawer'
 				className='timeout-opacity pointer-events-none fixed z-110 inset-y-0 right-0 w-full bg-off-white p-4 flex flex-col lg:max-w-120 lg:p-7'
 			>
-				<div className='flex justify-end mb-4'>
+				<div className='flex justify-between mb-6 border-b pb-6 border-black/20'>
+					<p className='text-lead'>{hardcodedContent.layout.cartDrawer.title}</p>
 					<MenuButton onClick={closeCart} isOpen={true} isBlank={false} />
-				</div>
-				<div className='py-4'>
-					<p className='text-lead'>Zawartość Koszyka</p>
 				</div>
 				<div className='flex-1 overflow-y-auto'>
 					{hasHydrated && items.length === 0 && (
-						<p className='text-small py-4'>Twój koszyk jest pusty.</p>
+						<p className='text-small py-4'>{hardcodedContent.layout.cartDrawer.emptyMessage}</p>
 					)}
 					{hasHydrated && (
 						<ul className='flex flex-col'>
 							{items.map((item) => (
 								<li
 									key={item.wineId}
-									className='flex gap-4 py-4 border-t border-black/20'
+									className='flex gap-4 py-4'
 								>
 									<div className='relative w-20 shrink-0 aspect-3/4'>
 										{item.image && (
 											<Image
-												src={item.image}
+												src={urlFor(item.image).url()}
 												alt={item.name}
 												fill
 												className='object-contain'
@@ -135,7 +137,7 @@ const CartDrawer = () => {
 												className='text-small underline cursor-pointer hover:opacity-70 transition-opacity ease-editorial'
 												onClick={() => removeItem(item.wineId)}
 											>
-												Usuń
+												{hardcodedContent.layout.cartDrawer.removeItem}
 											</button>
 										</div>
 									</div>
@@ -144,20 +146,17 @@ const CartDrawer = () => {
 						</ul>
 					)}
 				</div>
-				<div className='flex flex-col gap-3 pt-4 border-t border-black'>
+				<div className='flex flex-col gap-3 pt-4 border-t border-black/20'>
 					<div className='flex justify-between'>
-						<p className='text-lead'>Suma</p>
+						<p className='text-lead'>{hardcodedContent.layout.cartDrawer.total}</p>
 						<p className='text-lead'>{formatPrice(hasHydrated ? total : 0)}</p>
 					</div>
-					<Button variant='outline' className='w-full' onClick={closeCart}>
-						Kontynuuj zakupy
-					</Button>
 					<Button
 						variant='dark'
 						className='w-full'
 						disabled={!hasHydrated || items.length === 0}
 					>
-						Przejdź do zamówienia
+						{hardcodedContent.layout.cartDrawer.checkout}
 					</Button>
 				</div>
 			</div>

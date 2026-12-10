@@ -24,6 +24,15 @@ export const hardcodedContent = {
 			},
 		},
 	},
+	layout: {
+		cartDrawer: {
+			title: 'Koszyk',
+			emptyMessage: 'Twój koszyk jest pusty.',
+			removeItem: 'Usuń',
+			total: 'Suma',
+			checkout: 'Przejdź do zamówienia',
+		},
+	},
 	molecules: {
 		wineCard: {
 			addToCart: 'Dodaj do koszyka',
