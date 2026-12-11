@@ -73,15 +73,16 @@ const CartDrawer = () => {
 			<div
 				ref={drawerRef}
 				id='cart-drawer'
-				className='timeout-opacity pointer-events-none fixed z-110 inset-y-0 right-0 w-full bg-off-white p-4 flex flex-col lg:max-w-120 lg:p-7'
+				// p4 lg:p-7
+				className='timeout-opacity pointer-events-none fixed z-110 inset-y-0 right-0 w-full bg-off-white flex flex-col lg:max-w-120'
 			>
-				<div className='flex justify-between mb-6 border-b pb-6 border-black/20'>
+				<div className='flex justify-between border-b p-4 lg:p-7 border-black/20'>
 					<p className='text-lead'>{hardcodedContent.layout.cartDrawer.title}</p>
 					<MenuButton onClick={closeCart} isOpen={true} isBlank={false} />
 				</div>
-				<div className='flex-1 overflow-y-auto'>
+				<div className='flex-1 overflow-y-auto p-4 lg:p-7'>
 					{hasHydrated && items.length === 0 && (
-						<p className='text-small py-4'>{hardcodedContent.layout.cartDrawer.emptyMessage}</p>
+						<p className='text-body py-4'>{hardcodedContent.layout.cartDrawer.emptyMessage}</p>
 					)}
 					{hasHydrated && (
 						<ul className='flex flex-col gap-2'>
@@ -96,7 +97,7 @@ const CartDrawer = () => {
 						</ul>
 					)}
 				</div>
-				<div className='flex flex-col gap-3 pt-4 border-t border-black/20'>
+				<div className='flex flex-col gap-6 p-4 lg:p-7 border-t border-black/20'>
 					<div className='flex justify-between'>
 						<p className='text-lead'>{hardcodedContent.layout.cartDrawer.total}</p>
 						<p className='text-lead'>{formatPrice(hasHydrated ? total : 0)}</p>
